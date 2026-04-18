@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beyond Assumptions — Think You Know the World?</title>
+
+  <!-- External stylesheet created from scratch (rubric requirement) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">BEYOND ASSUMPTIONS</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-active">Home</a></li>
+        <li><a href="data.html">The Data</a></li>
+        <li><a href="myth-buster.html">Test Yourself</a></li>
+      </ul>
+      <button class="nav-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+    </div>
+    <!-- Mobile menu -->
+    <ul class="nav-mobile" id="nav-mobile">
+      <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+      <li><a href="data.html" onclick="toggleMenu()">The Data</a></li>
+      <li><a href="myth-buster.html" onclick="toggleMenu()">Test Yourself</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO  (on-page anchor: #home)
+  ════════════════════════════════════════ -->
+  <section id="home" class="hero">
+    <div class="hero-bg-text">WORLD</div>
+    <div class="hero-content">
+      <p class="hero-kicker">A project by Silvia Machado &nbsp;·&nbsp; BYU Information Systems</p>
+      <h1 class="hero-title">
+        Think You Know<br/>
+        <em>the World?</em>
+      </h1>
+      <p class="hero-sub">Take a closer look. Some of what you believe might not be true.</p>
+      <div class="hero-cta-row">
+        <a href="data.html" class="btn-primary">See What the Data Says →</a>
+        <a href="myth-buster.html" class="btn-outline">Test Your World IQ</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">↓ scroll</div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1 — WHY THIS EXISTS
+       (on-page anchor: #why)
+  ════════════════════════════════════════ -->
+  <section id="why" class="section-why">
+    <div class="container">
+
+      <div class="section-label">The Story Behind This</div>
+
+      <div class="why-intro">
+        <p class="drop-cap">
+          I moved from Uruguay to the United States seven years ago.
+          I learned English here, I started college here, I had two kids,
+          and somewhere in between, people started asking me things I never expected.
+        </p>
+        <p>
+          Not to offend — just genuinely curious. But the questions themselves
+          told a story. A story about how little most people know
+          about a world that exists just outside their own.
+        </p>
+      </div>
+
+      <!-- Pull-quote blocks — styled divs (rubric requirement: 3+ divs) -->
+      <div class="quote-grid">
+        <div class="quote-block">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Is Uruguay in Europe?</p>
+        </div>
+        <div class="quote-block">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Do people there have smartphones?</p>
+        </div>
+        <div class="quote-block">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Do you have infrastructure like we do here?</p>
+        </div>
+        <div class="quote-block">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Are there white people in Uruguay?</p>
+        </div>
+      </div>
+
+      <p class="why-closing">
+        Not attacks. Not ignorance. Just honest gaps —
+        shaped by limited exposure, not bad intentions.
+        That distinction matters. And it's exactly why this project exists.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2 — WHAT CHANGED MY PERSPECTIVE
+  ════════════════════════════════════════ -->
+  <section id="perspective" class="section-perspective">
+    <div class="container">
+
+      <div class="section-label">What Changed My Perspective</div>
+
+      <div class="perspective-layout">
+        <div class="perspective-text">
+          <h2 class="section-heading">It wasn't just my country. It was a pattern.</h2>
+          <p>
+            Entire regions get reduced to a single label — "poor," "underdeveloped,"
+            "dangerous" — without any recognition of their diversity, their innovation,
+            or their history.
+          </p>
+          <p>
+            Misconceptions don’t stay small. They shape how people define progress, quality of life, and impact. And over time, they start to feel like facts.
+          </p>
+        </div>
+
+        <!-- Image: Montevideo skyline — replace src with your actual image -->
+        <div class="perspective-image-wrap">
+          <img
+            src="montevideo.jpg"
+            alt="Montevideo, Uruguay — the Rambla at golden hour"
+            class="perspective-img"
+          />
+          <p class="img-caption">Montevideo, Uruguay — a city most Americans couldn't place on a map.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4 — ABOUT ME (Resume section)
+       (rubric requirement: HTML resume)
+  ════════════════════════════════════════ -->
+  <section id="about" class="section-about">
+    <div class="container">
+
+      <div class="section-label">About Me</div>
+
+      <div class="about-layout">
+
+        <!-- Photo column -->
+        <div class="about-photo-col">
+          <div class="about-photo-frame">
+            <img src="sil.jpeg" alt="Photo of Silvia Machado" class="about-photo-img" />
+          </div>
+          <!-- Skills as badge grid -->
+          <div class="skills-grid">
+            <span class="skill-badge">Analytical Thinking</span>
+            <span class="skill-badge">Data Interpretation</span>
+            <span class="skill-badge">Cross-Cultural Perspective</span>
+            <span class="skill-badge">Process Thinking</span>
+            <span class="skill-badge">Spanish</span>
+            <span class="skill-badge">Portuguese</span>
+            <span class="skill-badge">English</span>
+            <span class="skill-badge">Accounting</span>
+          </div>
+        </div>
+
+        <!-- Bio column -->
+        <div class="about-bio-col">
+
+          <h2 class="about-name">Silvia Machado</h2>
+          <p class="about-tagline">Pre-Business Student · BYU · Originally from Uruguay</p>
+
+          <div class="about-divider"></div>
+
+
+          <p class="about-para">
+            I grew up on the border between Uruguay and Brazil — two languages, two cultures, and a lifetime of questions about why the same world looks so different depending on where you're standing.
+Moving to the United States added a new layer to those questions.
+
+          </p>
+
+          <p class="about-para">
+            This project is my attempt to close that gap. Not with opinions, but with data.
+            Not with lectures, but with questions that make you stop and think.
+          </p>
+
+          <div class="about-divider"></div>
+
+          <!-- Education — rubric: resume content -->
+          <div class="resume-block">
+            <h3 class="resume-section-title">Education</h3>
+            <div class="resume-item">
+              <div class="resume-item-header">
+                <strong>Brigham Young University</strong>
+                <span class="resume-date">2024 – Present</span>
+              </div>
+              <p class="resume-detail">Pre-Business · Information Systems</p>
+            </div>
+            <div class="resume-item">
+              <div class="resume-item-header">
+                <strong>Ensign College</strong>
+                <span class="resume-date">Completed 2023</span>
+              </div>
+              <p class="resume-detail">Associate Degree in Accounting</p>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="resume-block">
+            <h3 class="resume-section-title">Experience</h3>
+            <div class="resume-item">
+              <div class="resume-item-header">
+                <strong>Accounting &amp; Finance Work</strong>
+                <span class="resume-date">2022 – 2023</span>
+              </div>
+              <p class="resume-detail">
+                Experience in bookkeeping, financial records, and process optimization.
+                Focused on accuracy, efficiency, and real-world problem solving.
+              </p>
+            </div>
+            <div class="resume-item">
+              <div class="resume-item-header">
+                <strong>Cross-Cultural Operations</strong>
+                <span class="resume-date">Ongoing</span>
+              </div>
+              <p class="resume-detail">
+                Exposure to international systems and standards through lived experience
+                across Uruguay, Brazil, and the United States.
+              </p>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="resume-block">
+            <h3 class="resume-section-title">Languages</h3>
+            <div class="resume-item">
+              <p class="resume-detail">
+                <strong>Spanish</strong> — Native &nbsp;·&nbsp;
+                <strong>Portuguese</strong> — Native &nbsp;·&nbsp;
+                <strong>English</strong> — Fluent (learned in the US)
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — WHY IT MATTERS
+  ════════════════════════════════════════ -->
+  <section id="matters" class="section-matters">
+    <div class="container">
+      <blockquote class="big-quote">
+        "“The greatest enemy of knowledge is not ignorance, it is the illusion of knowledge.” 
+        <br>Stephen Hawking
+      </blockquote>
+      <p class="matters-body">
+        
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       EMBEDDED YOUTUBE VIDEO — MEET URUGUAY
+       (rubric requirement)
+  ════════════════════════════════════════ -->
+  <section class="section-video">
+    <div class="container">
+      <div class="section-label">Where I'm From</div>
+      <h2 class="section-heading centered">Meet Uruguay</h2>
+      <p class="video-intro">
+        When people asked me if Uruguay was in Europe, or if we had smartphones —
+        I didn't know whether to laugh or explain. So let me explain.
+        This is the country most people couldn't find on a map,
+        and one of the most fascinating places you've never thought about.
+      </p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/tCD8fU2c5Wk"
+          title="Uruguay — Facts and things you didn't know about this South American country"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption">
+        Uruguay — a country of 3.5 million people, three languages on its border,
+        and more assumptions made about it than facts known.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       WHAT THIS SITE DOES
+       (nested list — rubric requirement)
+  ════════════════════════════════════════ -->
+  <section class="section-project">
+    <div class="container">
+
+      <div class="section-label">What You'll Find Here</div>
+      <h2 class="section-heading centered">A site built around one question:<br/><em>what does the data actually say?</em></h2>
+
+      <ol class="project-list">
+        <li>
+          <div class="list-number">01</div>
+          <div class="list-content">
+            <strong>Stories the numbers tell — that most people never hear</strong>
+            <ul class="sub-list">
+              <li>Which countries are actually the happiest — and it's not who you'd guess</li>
+              <li>Where the world is safest — hint: it has no military</li>
+              <li>The richest country per person isn't the biggest economy</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="list-number">02</div>
+          <div class="list-content">
+            <strong>Everyday "facts" that turned out to be completely false</strong>
+            <ul class="sub-list">
+              <li>Things we learned in school that weren't quite right</li>
+              <li>Myths so widely believed that questioning them feels strange</li>
+              <li>The kind of stuff that makes you stop and say — wait, really?</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="list-number">03</div>
+          <div class="list-content">
+            <strong>A game to test what you actually know</strong>
+            <ul class="sub-list">
+              <li>55 myth vs. fact statements — new mix every time you play</li>
+              <li>Each answer comes with the real story behind it</li>
+              <li>Most people don't score as high as they expect</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <p class="project-closing">
+        Nothing here is meant to make anyone feel bad.
+        <strong>Assumptions are only a problem when they go unquestioned.</strong>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CALL TO ACTION
+  ════════════════════════════════════════ -->
+  <section class="section-cta">
+    <div class="container">
+      <h2 class="cta-heading">Ready to find out<br/><em>what the data says?</em></h2>
+      <div class="cta-btn-row">
+        <a href="data.html" class="btn-primary btn-large">See What the Data Says →</a>
+        <a href="myth-buster.html" class="btn-outline btn-large">Test Your World IQ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-logo">BEYOND ASSUMPTIONS</p>
+      <nav class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="data.html">The Data</a>
+        <a href="myth-buster.html">Test Yourself</a>
+      </nav>
+      <a href="https://www.linkedin.com/in/silvia-machado-1b2003222/" target="_blank" class="social-icon" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+
+      <p class="footer-credit">
+        Built by Silvia Machado · BYU Information Systems ·
+        Data: World Happiness Report · Global Peace Index · IMF
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    function toggleMenu() {
+      const m = document.getElementById('nav-mobile');
+      m.classList.toggle('open');
+    }
+
+    // Sticky nav shadow on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+
+</body>
+</html>

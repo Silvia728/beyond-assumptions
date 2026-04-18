@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World Myth Buster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1208;
+      --ink-mid:   #2e2010;
+      --paper:     #f7f2ea;
+      --paper-dark:#ede6d8;
+      --paper-mid: #e4dace;
+      --gold:      #c8973a;
+      --gold-light:#e8b85a;
+      --gold-dim:  #a07828;
+      --muted:     #6b5f52;
+      --muted-light:#9a8e82;
+      --correct:   #3a7a4a;
+      --wrong:     #b84a2a;
+      /* keep these aliases so existing code still works */
+      --navy:      #1a1208;
+      --navy-mid:  #2e2010;
+      --navy-card: #f7f2ea;
+      --white:     #1a1208;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Source Sans 3', sans-serif;
+      --radius: 8px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(200,151,58,0.04) 80px),
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(200,151,58,0.04) 80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(200,151,58,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 10%, rgba(26,18,8,0.08)  0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 60%, rgba(26,18,8,0.06)  0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 50%, rgba(200,151,58,0.15) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5%  80%, rgba(26,18,8,0.06)  0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 60px;
+    }
+
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(247, 242, 234, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,151,58,0.2);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.nav-active { color: var(--gold); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      list-style: none;
+      background: var(--paper);
+      border-top: 1px solid var(--paper-dark);
+      padding: 16px 32px;
+      gap: 16px;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-mobile a:hover { color: var(--gold); }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-inner { padding: 0 20px; }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 720px;
+      padding-top: 80px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .screen.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .hero-title span { color: var(--gold); font-style: italic; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 44px;
+      font-style: italic;
+    }
+
+    .globe {
+      font-size: 5rem;
+      margin-bottom: 22px;
+      display: block;
+      animation: spin 22s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(245,200,66,0.4));
+    }
+
+    @keyframes spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .bank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: rgba(200,151,58,0.08);
+      border: 1px solid rgba(200,151,58,0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 38px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(107,95,82,0.3);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: rgba(26,18,8,0.04);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .game-card {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid rgba(200,151,58,0.2);
+      border-radius: 12px;
+      padding: 36px 34px;
+      box-shadow: 0 20px 60px rgba(26,18,8,0.12), inset 0 1px 0 rgba(200,151,58,0.08);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: var(--paper-mid);
+      border-radius: 999px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .round-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .score-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-dim);
+      background: rgba(200,151,58,0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(200,151,58,0.25);
+    }
+
+    .category-chip {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      background: rgba(200,151,58,0.08);
+      border: 1px solid rgba(200,151,58,0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .statement-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .statement-text {
+      font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 32px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .choice-btn {
+      padding: 20px 12px;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .choice-myth {
+      background: rgba(184,74,42,0.06);
+      border-color: rgba(184,74,42,0.3);
+      color: var(--wrong);
+    }
+
+    .choice-myth:hover:not(:disabled) {
+      background: rgba(184,74,42,0.12);
+      border-color: var(--wrong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(184,74,42,0.15);
+    }
+
+    .choice-fact {
+      background: rgba(58,122,74,0.06);
+      border-color: rgba(58,122,74,0.3);
+      color: var(--correct);
+    }
+
+    .choice-fact:hover:not(:disabled) {
+      background: rgba(58,122,74,0.12);
+      border-color: var(--correct);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(58,122,74,0.15);
+    }
+
+    .choice-btn:disabled { cursor: not-allowed; opacity: 0.55; transform: none !important; }
+
+    .choice-btn.selected-correct {
+      background: rgba(58,122,74,0.15);
+      border-color: var(--correct);
+      box-shadow: 0 0 20px rgba(58,122,74,0.2);
+    }
+
+    .choice-btn.selected-wrong {
+      background: rgba(184,74,42,0.12);
+      border-color: var(--wrong);
+    }
+
+    .feedback-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+      text-align: left;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    .feedback-panel.visible { display: flex; }
+
+    .feedback-verdict {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .feedback-verdict.correct { color: var(--correct); }
+    .feedback-verdict.wrong   { color: var(--wrong); }
+
+    .feedback-quip {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--ink);
+      font-style: italic;
+      margin-top: -6px;
+    }
+
+    .reality-box {
+      background: var(--paper-dark);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 13px 16px;
+    }
+
+    .reality-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 5px;
+    }
+
+    .reality-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .bonus-box {
+      background: rgba(200,151,58,0.07);
+      border: 1px solid rgba(200,151,58,0.2);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .bonus-emoji { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    .bonus-text {
+      font-size: 0.86rem;
+      color: var(--gold-dim);
+      line-height: 1.6;
+    }
+
+    .next-btn-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .result-globe {
+      font-size: 4rem;
+      margin-bottom: 18px;
+      display: block;
+      filter: drop-shadow(0 0 20px rgba(245,200,66,0.45));
+    }
+
+    .result-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .result-score {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 8rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--gold-dim);
+      margin: 14px 0;
+      filter: drop-shadow(0 4px 12px rgba(200,151,58,0.25));
+    }
+
+    .result-message {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.65;
+      margin-bottom: 6px;
+    }
+
+    .result-footnote {
+      font-size: 0.8rem;
+      color: var(--muted-light);
+      font-style: italic;
+      margin-bottom: 36px;
+    }
+
+    .divider {
+      width: 56px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.7rem;
+      color: var(--muted-light);
+      letter-spacing: 0.05em;
+      background: linear-gradient(to top, rgba(247,242,234,0.97), transparent);
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @media (max-width: 520px) {
+      nav { padding: 14px 18px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 0.75rem; }
+      .game-card { padding: 24px 18px; }
+      .choices { gap: 10px; }
+      .choice-btn { font-size: 1.4rem; padding: 16px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">BEYOND ASSUMPTIONS</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="data.html">The Data</a></li>
+        <li><a href="myth-buster.html" class="nav-active">Test Yourself</a></li>
+      </ul>
+      <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">☰</button>
+    </div>
+    <ul class="nav-mobile" id="nav-mobile-game">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="data.html">The Data</a></li>
+      <li><a href="myth-buster.html">Test Yourself</a></li>
+    </ul>
+  </nav>
+
+  <div id="app">
+
+    <!-- HERO -->
+    <div class="screen active" id="screen-hero">
+      <span class="globe">🌍</span>
+      <p class="hero-eyebrow">World Myth Buster</p>
+      <h1 class="hero-title">Think You Know<br><span>the World?</span></h1>
+      <p class="hero-sub">Prove it.</p>
+      
+      
+      <button class="btn-primary" onclick="startGame()">Start Game &nbsp;→</button>
+    </div>
+
+    <!-- GAME -->
+    <div class="screen" id="screen-game">
+      <div class="game-card">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span class="round-label" id="round-label">Round 1 of 10</span>
+          <span class="score-badge">⭐ <span id="score-display">0</span> correct</span>
+        </div>
+        <div id="category-chip" class="category-chip"></div>
+        <p class="statement-label">Myth or Fact?</p>
+        <p class="statement-text" id="statement-text"></p>
+        <div class="choices">
+          <button class="choice-btn choice-myth" id="btn-myth" onclick="answer('myth')">MYTH</button>
+          <button class="choice-btn choice-fact" id="btn-fact" onclick="answer('fact')">FACT</button>
+        </div>
+        <div class="feedback-panel" id="feedback-panel">
+          <p class="feedback-verdict" id="feedback-verdict"></p>
+          <p class="feedback-quip"    id="feedback-quip"></p>
+          <div class="reality-box">
+            <p class="reality-label">Reality</p>
+            <p class="reality-text" id="reality-text"></p>
+          </div>
+          <div class="bonus-box">
+            <span class="bonus-emoji">🌍</span>
+            <p class="bonus-text" id="bonus-text"></p>
+          </div>
+          <div class="next-btn-wrap">
+            <button class="btn-primary" style="font-size:1rem;padding:12px 26px;" onclick="nextQuestion()">
+              Next &nbsp;→
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="screen" id="screen-results">
+      <span class="result-globe" id="result-emoji">🌍</span>
+      <h2 class="result-title">Your Score</h2>
+      <div class="result-score" id="final-score">0 / 10</div>
+      <p class="result-message" id="result-message"></p>
+      <div class="divider"></div>
+      <p class="result-footnote">"The most common mistake: assuming what feels true actually is."</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="startGame()">Play Again &nbsp;↺</button>
+        <a href="index.html" class="btn-secondary">← Back to Home</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Data sources: World Happiness Report · Global Peace Index · IMF · National Geographic · Smithsonian</footer>
+
+  <script>
+
+    // Mobile nav toggle
+    function toggleMobileNav() {
+      document.getElementById('nav-mobile-game').classList.toggle('open');
+    }
+
+    // ═══════════════════════════════════════════════
+    //  QUESTION BANK  —  55 questions, 5 categories
+    // ═══════════════════════════════════════════════
+    const BANK = [
+
+      // ── WORLD RANKINGS ───────────────────────────
+      {
+        category: "World Rankings",
+        statement: "The United States is the happiest country in the world.",
+        answer: "myth",
+        reality: "The US ranked #23 in the 2024 World Happiness Report — its lowest ever. Finland has held the #1 spot for nine consecutive years.",
+        bonus: "The top 5 happiest countries are all in Northern Europe: Finland, Denmark, Iceland, Sweden, and the Netherlands."
+      },
+      {
+        category: "World Rankings",
+        statement: "Finland has been the world's happiest country for over nine years in a row.",
+        answer: "fact",
+        reality: "Finland has topped the World Happiness Report every year since 2018. Researchers link this to strong social support, low corruption, and personal freedom.",
+        bonus: "Finland's population is only 5.5 million — smaller than the metro area of Houston, Texas."
+      },
+      {
+        category: "World Rankings",
+        statement: "The US ranks in the top 10 safest countries in the world.",
+        answer: "myth",
+        reality: "The US ranked #131 out of 163 countries in the 2024 Global Peace Index — behind Bolivia, Cuba, and Kosovo.",
+        bonus: "Iceland has been the world's most peaceful country every single year since the Global Peace Index began in 2008."
+      },
+      {
+        category: "World Rankings",
+        statement: "Iceland has no military and its police officers do not carry firearms.",
+        answer: "fact",
+        reality: "Iceland has no standing army, and its police carry only batons and pepper spray. It consistently ranks as the safest country on Earth.",
+        bonus: "Iceland's murder rate is so low that when one does occur, it often makes national headlines for weeks."
+      },
+      {
+        category: "World Rankings",
+        statement: "The United States is the richest country in the world per person.",
+        answer: "myth",
+        reality: "The US ranks around 8th–10th in GDP per capita. Luxembourg leads at $138,000 per person — nearly 60% more than the US average.",
+        bonus: "Luxembourg has a population of just 670,000 — smaller than the city of Denver, Colorado."
+      },
+      {
+        category: "World Rankings",
+        statement: "Luxembourg is the richest country per person in the world.",
+        answer: "fact",
+        reality: "Luxembourg's GDP per capita (PPP) is approximately $138,000 — the highest in the world, driven largely by its banking and financial services sector.",
+        bonus: "About one-third of Luxembourg's workforce commutes in daily from neighboring Belgium, France, and Germany."
+      },
+      {
+        category: "World Rankings",
+        statement: "The US has the best healthcare system in the world.",
+        answer: "myth",
+        reality: "The US consistently ranks last or near last among wealthy nations in healthcare performance, despite spending more per person than any other country.",
+        bonus: "The US spends over $12,000 per person per year on healthcare — more than double what most European countries spend — yet has a lower life expectancy."
+      },
+      {
+        category: "World Rankings",
+        statement: "Costa Rica ranks among the top 15 happiest countries in the world.",
+        answer: "fact",
+        reality: "Costa Rica consistently scores in the top 15 of the World Happiness Report — above many wealthier nations.",
+        bonus: "Costa Rica generates over 99% of its electricity from renewable sources and has been effectively carbon neutral since 2021."
+      },
+      {
+        category: "World Rankings",
+        statement: "Singapore has a higher GDP per person than the United States.",
+        answer: "fact",
+        reality: "Singapore's GDP per capita (PPP) exceeds $91,000 — significantly higher than the US. It transformed from a developing port city to one of the world's wealthiest nations in under 50 years.",
+        bonus: "In 1965, Singapore had a per-capita income comparable to Mexico. Today it rivals Switzerland."
+      },
+      {
+        category: "World Rankings",
+        statement: "The United States has the world's highest rate of incarceration per capita.",
+        answer: "fact",
+        reality: "The US imprisons more people per capita than any other country on Earth — including authoritarian states. About 2 million Americans are currently incarcerated.",
+        bonus: "The US has 4% of the world's population but holds roughly 20% of the world's prison population."
+      },
+
+      // ── GEOGRAPHY & MAPS ─────────────────────────
+      {
+        category: "Geography & Maps",
+        statement: "Greenland is roughly the same size as Africa on standard world maps.",
+        answer: "myth",
+        reality: "Africa is 14 times larger than Greenland. The Mercator projection — the most common world map — drastically exaggerates the size of countries near the poles.",
+        bonus: "Africa is so large that the US, China, India, and most of Europe could all fit inside it at the same time."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "Australia is the largest country in the world by land area.",
+        answer: "myth",
+        reality: "Russia is the largest, followed by Canada, the US, and China. Australia is 6th. Russia is nearly twice the size of the entire continent of Antarctica.",
+        bonus: "Russia spans 11 time zones — when it's 6am in Moscow, it is already midnight the next day in parts of eastern Siberia."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "Uruguay is a country located in South America.",
+        answer: "fact",
+        reality: "Uruguay is a small nation on the Atlantic coast of South America, bordered by Brazil to the north and Argentina to the west. Its capital is Montevideo.",
+        bonus: "Uruguay was the first country in the world to fully legalize marijuana at the national level, in 2013."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "The Amazon River is the longest river in the world.",
+        answer: "myth",
+        reality: "The Nile River is generally considered the longest at 6,650 km. However, the Amazon carries far more water — discharging about 20% of all fresh water that flows into Earth's oceans.",
+        bonus: "The Amazon basin contains approximately 10% of all species on Earth."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "Panama is located in South America.",
+        answer: "myth",
+        reality: "Panama is in Central America, which is geographically part of North America. The Panama Canal connects the Atlantic and Pacific Oceans.",
+        bonus: "The Panama Canal saves ships approximately 12,000 km compared to sailing around the southern tip of South America."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "Brazil is the largest country in South America.",
+        answer: "fact",
+        reality: "Brazil covers nearly half of South America's total land area and is the 5th largest country in the world.",
+        bonus: "Brazil is the only Portuguese-speaking country in the Americas — a result of the 1494 Treaty of Tordesillas that divided the New World between Spain and Portugal."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "Africa is a country.",
+        answer: "myth",
+        reality: "Africa is a continent of 54 recognized sovereign countries, each with its own government, languages, cultures, and history.",
+        bonus: "Africa has more French speakers than France itself — a legacy of European colonization."
+      },
+      {
+        category: "Geography & Maps",
+        statement: "New Zealand is a small island located close to Australia.",
+        answer: "myth",
+        reality: "New Zealand is about 2,000 km southeast of Australia — a 3-hour flight. It's also one of the last major landmasses on Earth to be settled by humans.",
+        bonus: "New Zealand was the first country in the world to grant women the right to vote, in 1893."
+      },
+
+      // ── EVERYDAY MYTHS ───────────────────────────
+      {
+        category: "Everyday Myths",
+        statement: "The Great Wall of China is visible from space with the naked eye.",
+        answer: "myth",
+        reality: "Astronauts have confirmed they cannot see the Great Wall from space. It is very long but only 15–30 feet wide — roughly the width of a highway.",
+        bonus: "Chinese astronaut Yang Liwei specifically looked for the Wall during his 2003 spaceflight and reported he could not find it."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Fortune cookies are a Chinese invention.",
+        answer: "myth",
+        reality: "Fortune cookies were created by a Japanese-American immigrant in San Francisco in the early 1900s. They are virtually unknown in China.",
+        bonus: "When American fortune cookies were introduced in China as a novelty in the 1990s, they were marketed as 'genuine American fortune cookies.'"
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Humans only use 10% of their brains.",
+        answer: "myth",
+        reality: "Modern brain imaging shows humans use virtually all parts of their brain, and most regions are active almost all the time — even during sleep.",
+        bonus: "A 2013 survey found 65% of Americans believed the 10% myth — making it one of the most widespread scientific misconceptions in the US."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Napoleon Bonaparte was extremely short for his time.",
+        answer: "myth",
+        reality: "Napoleon was about 5'7\" (170 cm) — average height for a French man of his era. The 'short' myth came from British propaganda and a mix-up between French and English measurement units.",
+        bonus: "Napoleon's nickname among his troops was 'Le Petit Caporal' — a term of affection, not a reference to his height."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Christopher Columbus proved the Earth was round.",
+        answer: "myth",
+        reality: "Educated Europeans already knew the Earth was round long before Columbus — ancient Greeks proved it around 330 BC. Columbus's goal was to find a new trade route to Asia.",
+        bonus: "The Greek mathematician Eratosthenes calculated Earth's circumference with remarkable accuracy around 240 BC — over 1,700 years before Columbus sailed."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Eating carrots improves your eyesight.",
+        answer: "myth",
+        reality: "Carrots won't improve normal vision. The myth originated from British WWII propaganda — the Royal Air Force spread the story to hide their use of radar technology from Germany.",
+        bonus: "Carrots do contain beta-carotene which can help prevent blindness from severe vitamin A deficiency, but have no effect on normal vision."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Lightning never strikes the same place twice.",
+        answer: "myth",
+        reality: "Lightning absolutely strikes the same place multiple times. The Empire State Building is struck by lightning roughly 20–25 times per year.",
+        bonus: "Park ranger Roy Sullivan was struck by lightning 7 different times during his career — a world record."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Mount Everest is the tallest mountain on Earth measured from base to summit.",
+        answer: "myth",
+        reality: "Mauna Kea in Hawaii is taller from base to summit at over 10,000 meters — but most of it is underwater. Everest is the highest point above sea level.",
+        bonus: "Measured from Earth's center, Mount Chimborazo in Ecuador is actually the farthest point from Earth's core — because the planet bulges at the equator."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "The color red makes bulls angry in bullfighting.",
+        answer: "myth",
+        reality: "Bulls are colorblind to red. What agitates them is the movement of the cape, not its color. The red color traditionally serves to hide bloodstains.",
+        bonus: "All cattle see the world in blues and yellows — similar to a person with red-green colorblindness."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Daylight Saving Time was created to benefit farmers.",
+        answer: "myth",
+        reality: "DST was introduced during World War I to save fuel. Farmers actually opposed it because it disrupted their schedules based on sunrise and sunset.",
+        bonus: "Farmers lobbied to repeal Daylight Saving Time after WWI ended — they were among its strongest opponents, not its supporters."
+      },
+      {
+        category: "Everyday Myths",
+        statement: "Humans have only five senses.",
+        answer: "myth",
+        reality: "Beyond the classic five, humans have senses for balance, temperature, pain, body position (proprioception), hunger, thirst, and more. Scientists identify between 9 and 21 distinct senses.",
+        bonus: "Some researchers argue humans have as many as 33 distinct senses when you include more subtle perceptions like the sense of time passing."
+      },
+
+      // ── TECHNOLOGY & DEVELOPMENT ─────────────────
+      {
+        category: "Technology & Development",
+        statement: "Most people in Latin America do not have access to smartphones.",
+        answer: "myth",
+        reality: "Smartphone adoption in Latin America exceeds 70% in many countries. Uruguay, Chile, and Argentina have higher smartphone penetration than several US states.",
+        bonus: "Uruguay was the first country in the world to provide every public school student with a free laptop — a program launched in 2007."
+      },
+      {
+        category: "Technology & Development",
+        statement: "South Korea has faster average internet speeds than the United States.",
+        answer: "fact",
+        reality: "South Korea consistently ranks among the top 3 countries globally for internet speed — significantly faster than the US average.",
+        bonus: "South Korea built a nationwide fiber-optic internet infrastructure in the 1990s and 2000s — a full decade ahead of most Western countries."
+      },
+      {
+        category: "Technology & Development",
+        statement: "Estonia runs almost its entire government online, including national voting.",
+        answer: "fact",
+        reality: "Estonia pioneered e-governance in the 1990s. Citizens can vote, file taxes, register businesses, and access almost all government services online. Over 99% of government services are digital.",
+        bonus: "Estonia introduced online voting in 2005 — making it the first country in the world to hold a legally binding national election over the internet."
+      },
+      {
+        category: "Technology & Development",
+        statement: "Africa has very little smartphone or mobile technology adoption.",
+        answer: "myth",
+        reality: "Africa has one of the world's fastest-growing mobile technology markets. Kenya's M-Pesa mobile payment system is more advanced than payment infrastructure in many developed nations.",
+        bonus: "M-Pesa, Kenya's mobile money system launched in 2007, now processes more transactions than Western Union does globally."
+      },
+      {
+        category: "Technology & Development",
+        statement: "Rwanda has higher 4G LTE coverage than the United States.",
+        answer: "fact",
+        reality: "Rwanda built a nationwide 4G LTE network covering over 95% of the country — a higher rate than the US, where rural areas still lack reliable service.",
+        bonus: "Rwanda also has one of the world's few legal commercial drone delivery networks, used to deliver blood and medical supplies to rural hospitals."
+      },
+      {
+        category: "Technology & Development",
+        statement: "Japan invented high-speed rail travel.",
+        answer: "fact",
+        reality: "Japan launched the world's first high-speed rail service (Shinkansen) in 1964 — the same year it hosted the Tokyo Olympics.",
+        bonus: "In over 60 years of operation and more than 10 billion passengers carried, the Japanese Shinkansen has had zero passenger fatalities from derailments or collisions."
+      },
+      {
+        category: "Technology & Development",
+        statement: "China has more internet users than any other country.",
+        answer: "fact",
+        reality: "China has over 1 billion internet users — roughly triple the entire population of the United States.",
+        bonus: "China's WeChat app handles messaging, payments, ride-hailing, doctor bookings, and government services all in one platform — years ahead of anything available in the US."
+      },
+      {
+        category: "Technology & Development",
+        statement: "The United States has the fastest internet speeds in the world.",
+        answer: "myth",
+        reality: "The US ranks outside the top 10 for average internet speed. Countries like Singapore, South Korea, UAE, and Denmark consistently outperform the US.",
+        bonus: "Singapore's median fixed broadband speed is more than double the US average, according to the Speedtest Global Index."
+      },
+
+      // ── HISTORY & CULTURE ────────────────────────
+      {
+        category: "History & Culture",
+        statement: "Egyptian pyramids were built by slaves.",
+        answer: "myth",
+        reality: "Archaeological evidence shows the pyramids were built by paid workers — skilled laborers who received wages, medical care, and honored burials near the pyramids.",
+        bonus: "Workers left graffiti behind — including team names like 'Friends of Khufu' and 'Drunkards of Menkaure.'"
+      },
+      {
+        category: "History & Culture",
+        statement: "Albert Einstein failed mathematics as a child.",
+        answer: "myth",
+        reality: "Einstein excelled at math from an early age and had mastered calculus by age 15. The myth likely came from a misunderstanding of the Swiss school grading system.",
+        bonus: "Einstein could read Latin and Greek, played violin and piano, and had independently worked through differential and integral calculus before university."
+      },
+      {
+        category: "History & Culture",
+        statement: "The Olympic Games originated in ancient Greece.",
+        answer: "fact",
+        reality: "The ancient Olympics began in Olympia, Greece around 776 BC and were held every four years for nearly 1,200 years before being banned by the Roman Emperor in 393 AD.",
+        bonus: "During the ancient games, an 'Olympic Peace' required all warring city-states to halt hostilities. Violators were banned from competing."
+      },
+      {
+        category: "History & Culture",
+        statement: "Sushi originated in Japan.",
+        answer: "myth",
+        reality: "Sushi originated in Southeast Asia — in the Mekong River region — as a way to preserve fish in fermented rice. It traveled to Japan around the 8th century.",
+        bonus: "The original sushi, 'narezushi,' took months to ferment and the rice was thrown away — only the fish was eaten. The rice-forward version we know today developed much later."
+      },
+      {
+        category: "History & Culture",
+        statement: "Vikings wore helmets with horns.",
+        answer: "myth",
+        reality: "No horned Viking helmets have ever been found in archaeological digs. Only one nearly complete Viking helmet has been discovered — and it has no horns. The image comes from 19th-century art.",
+        bonus: "The famous horned helmets associated with Vikings were actually ceremonial Bronze Age items — from about 1,000 years before the Viking era."
+      },
+      {
+        category: "History & Culture",
+        statement: "Mahatma Gandhi won the Nobel Peace Prize.",
+        answer: "myth",
+        reality: "Despite being nominated five times, Gandhi never won. The Nobel Committee later called this their greatest oversight and awarded no Peace Prize in 1948 — the year of Gandhi's assassination.",
+        bonus: "The Nobel Committee officially acknowledged in 1999 that not awarding Gandhi the Peace Prize was 'the greatest omission in our 100-year history.'"
+      },
+      {
+        category: "History & Culture",
+        statement: "Henry Ford invented the automobile.",
+        answer: "myth",
+        reality: "The first true automobile was patented by German engineer Karl Benz in 1886 — 15 years before Ford founded his company. Ford's innovation was mass production, making cars affordable.",
+        bonus: "Karl Benz's wife Bertha made the world's first long-distance road trip in the automobile without telling her husband — to prove it was practical for everyday use."
+      },
+      {
+        category: "History & Culture",
+        statement: "Walt Disney's body was cryogenically frozen after his death.",
+        answer: "myth",
+        reality: "Walt Disney died in December 1966 and was cremated two days later. The cryonics rumor is completely false. The first known human cryonic preservation happened a month after Disney's death.",
+        bonus: "The first person actually cryonically preserved was psychology professor James Bedford, on January 12, 1967 — nearly a month after Disney died."
+      },
+      {
+        category: "History & Culture",
+        statement: "The Pilgrims first landed at Plymouth Rock in 1620.",
+        answer: "myth",
+        reality: "The Mayflower first landed at Provincetown, Massachusetts, where the Mayflower Compact was signed. Plymouth came five weeks later.",
+        bonus: "The famous 'Plymouth Rock' is not mentioned in any Pilgrim accounts from the era — the association was made over 100 years later."
+      },
+      {
+        category: "History & Culture",
+        statement: "George Washington was the first person to be nominated as US president.",
+        answer: "fact",
+        reality: "Washington was unanimously elected as the first president in 1788 and again in 1792 — the only president in US history to win with 100% of the Electoral College votes, both times.",
+        bonus: "After his second term, Washington voluntarily stepped down from power — setting a precedent that lasted until 1951, when the 22nd Amendment made it law."
+      },
+      {
+        category: "History & Culture",
+        statement: "The Roman Colosseum was always in ruins.",
+        answer: "myth",
+        reality: "The Colosseum was a fully functional entertainment venue for over 400 years, hosting gladiatorial fights, animal hunts, executions, and theatrical performances.",
+        bonus: "The Colosseum could hold between 50,000–80,000 spectators and had a retractable canvas roof called the 'velarium' to shade audiences from the sun."
+      },
+      {
+        category: "History & Culture",
+        statement: "Cleopatra was Egyptian by ethnicity.",
+        answer: "myth",
+        reality: "Cleopatra VII was of Macedonian Greek descent — her family, the Ptolemaic dynasty, had ruled Egypt since 305 BC. She was actually the first ruler of her dynasty to even learn the Egyptian language.",
+        bonus: "Cleopatra reportedly spoke 9 languages fluently, including Egyptian, Greek, Latin, Hebrew, and several others."
+      }
+
+    ]; // end BANK
+
+    // ═══════════════════════════════════════════════
+    //  GAME LOGIC
+    // ═══════════════════════════════════════════════
+    let questions = [];
+    let current   = 0;
+    let score     = 0;
+
+    const correctLines = [
+      "Good. You didn't fall for it.",
+      "You're not buying everything.",
+      "That one didn't work on you.",
+      "Sharp. Most people miss that.",
+      "You've been paying attention.",
+      "Solid. Keep going.",
+    ];
+
+    const wrongLines = [
+      "Confident… and wrong.",
+      "That sounded right, didn't it?",
+      "It feels true. It isn't.",
+      "That's exactly what most people think.",
+      "Almost everyone picks that one.",
+      "The world is full of surprises.",
+    ];
+
+    function randomFrom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      el.classList.add('active');
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = '';
+    }
+
+    function startGame() {
+      questions = shuffle(BANK).slice(0, 10);
+      current   = 0;
+      score     = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      showScreen('screen-game');
+      const q = questions[current];
+
+      document.getElementById('progress-fill').style.width  = `${(current / questions.length) * 100}%`;
+      document.getElementById('round-label').textContent    = `Round ${current + 1} of ${questions.length}`;
+      document.getElementById('score-display').textContent  = score;
+      document.getElementById('category-chip').textContent  = q.category;
+      document.getElementById('statement-text').textContent = `"${q.statement}"`;
+
+      const btnMyth = document.getElementById('btn-myth');
+      const btnFact = document.getElementById('btn-fact');
+      btnMyth.disabled = false;
+      btnFact.disabled = false;
+      btnMyth.className = 'choice-btn choice-myth';
+      btnFact.className = 'choice-btn choice-fact';
+
+      document.getElementById('feedback-panel').classList.remove('visible');
+    }
+
+    function answer(choice) {
+      const q       = questions[current];
+      const correct = choice === q.answer;
+      if (correct) score++;
+
+      const btnMyth = document.getElementById('btn-myth');
+      const btnFact = document.getElementById('btn-fact');
+      btnMyth.disabled = true;
+      btnFact.disabled = true;
+
+      if (choice === 'myth') {
+        btnMyth.classList.add(correct ? 'selected-correct' : 'selected-wrong');
+      } else {
+        btnFact.classList.add(correct ? 'selected-correct' : 'selected-wrong');
+      }
+
+      // Always highlight the correct answer
+      if (q.answer === 'myth') {
+        btnMyth.classList.add('selected-correct');
+      } else {
+        btnFact.classList.add('selected-correct');
+      }
+
+      const verdict = document.getElementById('feedback-verdict');
+      verdict.textContent = correct ? "✓ Correct!" : "✗ Not quite.";
+      verdict.className   = `feedback-verdict ${correct ? 'correct' : 'wrong'}`;
+
+      document.getElementById('feedback-quip').textContent  = correct ? randomFrom(correctLines) : randomFrom(wrongLines);
+      document.getElementById('reality-text').textContent   = q.reality;
+      document.getElementById('bonus-text').textContent     = q.bonus;
+      document.getElementById('score-display').textContent  = score;
+
+      document.getElementById('feedback-panel').classList.add('visible');
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current >= questions.length) {
+        showResults();
+      } else {
+        showQuestion();
+      }
+    }
+
+    function showResults() {
+      showScreen('screen-results');
+      document.getElementById('final-score').textContent   = `${score} / ${questions.length}`;
+      document.getElementById('progress-fill').style.width = '100%';
+
+      let emoji, message;
+      if (score >= 9) {
+        emoji   = "🏆";
+        message = "You've seen beyond the assumptions. The world is lucky to have curious people like you.";
+      } else if (score >= 7) {
+        emoji   = "🌏";
+        message = "Really good. A couple of myths slipped past you — but you're asking the right questions.";
+      } else if (score >= 5) {
+        emoji   = "🤔";
+        message = "Not bad. The world is more surprising than most people realize — now you know a little more of it.";
+      } else if (score >= 3) {
+        emoji   = "🌍";
+        message = "The world might not be what you think. That's actually the best place to start.";
+      } else {
+        emoji   = "🎉";
+        message = "Good news: you just learned 10 things. That's genuinely a great day.";
+      }
+
+      document.getElementById('result-emoji').textContent   = emoji;
+      document.getElementById('result-message').textContent = message;
+    }
+
+  </script>
+</body>
+</html>

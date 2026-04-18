@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Data — Beyond Assumptions</title>
+
+  <!-- Bootstrap Darkly theme from Bootswatch -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/darkly/bootstrap.min.css"/>
+
+  <!-- Google Fonts — same as rest of site -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --ink:         #584e31;
+      --ink-mid:     #2e2010;
+      --paper:       #f7f2ea;
+      --paper-dark:  #ede6d8;
+      --paper-mid:   #e4dace;
+      --gold:        #c8973a;
+      --gold-light:  #e8b85a;
+      --gold-dim:    #a07828;
+      --muted:       #6b5f52;
+      --muted-light: #9a8e82;
+      --rust:        #b84a2a;
+      --correct:     #3a7a4a;
+      --wrong:       #b84a2a;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Source Sans 3', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      border-bottom: 1px solid rgba(200,151,58,0.2);
+      backdrop-filter: blur(12px);
+      background-color: rgba(247, 242, 234, 0.94) !important;
+      padding: 0;
+      height: 64px;
+    }
+
+    .navbar .container {
+      height: 64px;
+      align-items: center;
+      max-width: 1100px;
+    }
+
+    .navbar-nav { gap: 36px; }
+    .nav-link   { padding: 0 !important; }
+
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      color: var(--ink) !important;
+      font-weight: 700;
+    }
+
+    .nav-link {
+      font-family: var(--font-body) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      color: var(--muted) !important;
+      transition: color 0.3s ease !important;
+    }
+
+    .nav-link:hover,
+    .nav-link.active { color: var(--gold) !important; }
+
+    /* Collapse icon color fix for light navbar */
+    .navbar-toggler { border-color: rgba(26,18,8,0.2); }
+    .navbar-toggler-icon { filter: invert(1) sepia(1) saturate(0) brightness(0.3); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--paper-dark);
+    }
+
+    .page-header-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .page-header-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .page-header-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 50px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    /* ── DATA SECTIONS ── */
+    .data-section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--paper-dark);
+    }
+
+    .data-section:last-of-type { border-bottom: none; }
+
+    .data-section:nth-child(even) {
+      background-color: var(--paper-dark);
+    }
+
+    .myth-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .myth-badge.busted {
+      background: rgba(184,74,42,0.1);
+      border: 1px solid rgba(184,74,42,0.35);
+      color: var(--rust);
+    }
+
+    .myth-badge.confirmed {
+      background: rgba(58,122,74,0.1);
+      border: 1px solid rgba(58,122,74,0.35);
+      color: var(--correct);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    /* ── STAT CALLOUT ── */
+    .stat-callout {
+      background: rgba(200,151,58,0.07);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 4px 4px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold-dim);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* ── TABLEAU EMBED ── */
+    .tableau-wrap {
+      background: rgba(26,18,8,0.02);
+      border: 1px solid rgba(200,151,58,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      padding: 4px;
+      box-shadow: 0 8px 32px rgba(26,18,8,0.1);
+    }
+
+    .tableau-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      text-align: right;
+      padding: 8px 12px 4px;
+    }
+
+    .tableauPlaceholder { width: 100%; }
+
+    /* ── MYTH CARD ── */
+    .myth-card {
+      background: var(--paper);
+      border: 1px solid var(--paper-mid);
+      border-radius: 4px;
+      padding: 28px;
+      height: 100%;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .myth-card:hover {
+      border-color: rgba(200,151,58,0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(26,18,8,0.08);
+    }
+
+    .myth-card-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+      opacity: 0.25;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .myth-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .myth-card-body {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .myth-card-verdict {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .verdict-myth { color: var(--rust); }
+    .verdict-fact { color: var(--correct); }
+
+    /* ── VIDEO EMBED ── */
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 2px solid var(--paper-mid);
+      box-shadow: 0 8px 32px rgba(26,18,8,0.12);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ── TRANSITION QUOTE ── */
+    .transition-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted-light);
+      text-align: center;
+      padding: 48px 0;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .transition-quote span {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 80px 0;
+      text-align: center;
+      background: var(--ink);
+      border-top: 3px solid var(--gold);
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--paper);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .cta-title em { font-style: italic; color: var(--gold-light); }
+
+    .cta-sub {
+      font-size: 1rem;
+      color: rgba(247,242,234,0.45);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(247,242,234,0.65);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: 1px solid rgba(247,242,234,0.25);
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(247,242,234,0.55);
+      color: var(--paper);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--ink);
+      border-top: 3px solid var(--gold);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-nav a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,242,234,0.3);
+      text-decoration: none;
+      margin: 0 16px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-nav a:hover { color: var(--gold); }
+
+    .footer-credit {
+      font-size: 0.72rem;
+      color: rgba(247,242,234,0.2);
+      margin-top: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+      border: none;
+      opacity: 0.6;
+    }
+
+    /* ── CLOSING QUOTE ── */
+    .closing-quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       NAVBAR (Bootstrap)
+  ══════════════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">BEYOND ASSUMPTIONS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="data.html">The Data</a></li>
+          <li class="nav-item"><a class="nav-link" href="myth-buster.html">Test Yourself</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════
+       PAGE HEADER — minimal, direct
+  ══════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="container">
+      <p class="page-header-label">Beyond Assumptions</p>
+      <h1 class="page-header-title">The Data</h1>
+      <p class="page-header-sub">
+        What the numbers actually say — and why it matters.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       DATA SECTION 1 — HAPPINESS
+  ══════════════════════════════════════ -->
+  <section id="happiness" class="data-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Text column -->
+        <div class="col-lg-4">
+          <div class="section-label">Myth #1</div>
+          <span class="myth-badge busted">Myth — Busted</span>
+          <h2 class="section-title">
+            "The US is the happiest country in the world."
+          </h2>
+          <p class="section-body">
+            Most people assume the richest, most powerful nations are the happiest.
+            The data tells a completely different story — and the countries at the top
+            are ones most Americans couldn't place on a map.
+          </p>
+
+          <div class="stat-callout">
+            <div class="stat-number">#23</div>
+            <div class="stat-label">US ranking in the 2024 World Happiness Report — its lowest position ever recorded.</div>
+          </div>
+
+          <div class="stat-callout">
+            <div class="stat-number">9 yrs</div>
+            <div class="stat-label">Finland has held the #1 spot consecutively. Population: 5.5 million.</div>
+          </div>
+
+          <p class="section-body" style="font-size:0.88rem; margin-top: 16px;">
+            The top 5 — Finland, Denmark, Iceland, Sweden, Netherlands —
+            are all small Northern European nations. What they share:
+            strong social support, low corruption, and genuine personal freedom.
+          </p>
+        </div>
+
+        <!-- Tableau column -->
+        <div class="col-lg-8">
+          <div class="tableau-wrap">
+            <p class="tableau-label">Interactive · World Happiness Report 2023</p>
+            <div class='tableauPlaceholder' id='viz-happiness' style='position: relative'>
+              <noscript>
+                <a href='#'>
+                  <img alt='World Happiness Report 2023' src='https://public.tableau.com/static/images/Wo/WorldHappinessReport2023/Figure2_1/1_rss.png' style='border: none'/>
+                </a>
+              </noscript>
+              <object class='tableauViz' style='display:none; width:100%; height:500px;'>
+                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F'/>
+                <param name='embed_code_version' value='3'/>
+                <param name='site_root' value=''/>
+                <param name='name' value='WorldHappinessReport2023/Figure2_1'/>
+                <param name='tabs' value='no'/>
+                <param name='toolbar' value='yes'/>
+                <param name='animate_transition' value='yes'/>
+                <param name='display_count' value='yes'/>
+                <param name='display_spinner' value='yes'/>
+                <param name='display_overlay' value='yes'/>
+                <param name='display_static_image' value='yes'/>
+                <param name='language' value='en-US'/>
+              </object>
+            </div>
+            <script type='text/javascript' src='https://public.tableau.com/javascripts/api/viz_v1.js'></script>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Transition quote -->
+  <div class="container">
+    <p class="transition-quote">
+      If happiness doesn't follow what we expect —
+      <span>what about safety?</span>
+    </p>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       DATA SECTION 2 — SAFETY
+  ══════════════════════════════════════ -->
+  <section id="safety" class="data-section">
+    <div class="container">
+      <div class="row align-items-center g-5 flex-lg-row-reverse">
+
+        <!-- Text column (right on desktop) -->
+        <div class="col-lg-4">
+          <div class="section-label">Myth #2</div>
+          <span class="myth-badge busted">Myth — Busted</span>
+          <h2 class="section-title">
+            "More military means a safer country."
+          </h2>
+          <p class="section-body">
+            The safest country in the world has no army.
+            Its police don't carry firearms. It has held the
+            #1 position on the Global Peace Index every single year
+            since the index was created. That country is Iceland.
+          </p>
+
+          <div class="stat-callout">
+            <div class="stat-number">#131</div>
+            <div class="stat-label">US ranking in the 2024 Global Peace Index — out of 163 countries.</div>
+          </div>
+
+          <div class="stat-callout">
+            <div class="stat-number">16 yrs</div>
+            <div class="stat-label">Iceland has been ranked #1 most peaceful country every year since 2008.</div>
+          </div>
+
+          <p class="section-body" style="font-size:0.88rem; margin-top:16px;">
+            Countries ranked above the US include Bolivia, Cuba, Kosovo,
+            and most of Western Europe. The index measures crime,
+            conflict, and militarization — and the results consistently
+            show that military spending and safety are not the same thing.
+          </p>
+        </div>
+
+        <!-- Tableau column (left on desktop) -->
+        <div class="col-lg-8">
+          <div class="tableau-wrap">
+            <p class="tableau-label">Interactive · Global Peace Index 2008–2016</p>
+            <div class='tableauPlaceholder' id='viz-peace' style='position: relative'>
+              <noscript>
+                <a href='#'>
+                  <img alt='Global Peace Index' src='https://public.tableau.com/static/images/Gl/GlobalPeaceIndex2008-2016_1/GlobalPeaceIndex2008-2016/1_rss.png' style='border: none'/>
+                </a>
+              </noscript>
+              <object class='tableauViz' style='display:none; width:100%; height:500px;'>
+                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F'/>
+                <param name='embed_code_version' value='3'/>
+                <param name='site_root' value=''/>
+                <param name='name' value='GlobalPeaceIndex2008-2016_1/GlobalPeaceIndex2008-2016'/>
+                <param name='tabs' value='no'/>
+                <param name='toolbar' value='yes'/>
+                <param name='animate_transition' value='yes'/>
+                <param name='display_count' value='yes'/>
+                <param name='display_spinner' value='yes'/>
+                <param name='display_overlay' value='yes'/>
+                <param name='display_static_image' value='yes'/>
+                <param name='language' value='en-US'/>
+              </object>
+            </div>
+            <script type='text/javascript' src='https://public.tableau.com/javascripts/api/viz_v1.js'></script>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Transition quote -->
+  <div class="container">
+    <p class="transition-quote">
+      Safety doesn't follow power.
+      <span>Does wealth?</span>
+    </p>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       DATA SECTION 3 — WEALTH
+  ══════════════════════════════════════ -->
+  <section id="wealth" class="data-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Text column -->
+        <div class="col-lg-4">
+          <div class="section-label">Myth #3</div>
+          <span class="myth-badge busted">Myth — Busted</span>
+          <h2 class="section-title">
+            "The United States is the richest country in the world."
+          </h2>
+          <p class="section-body">
+            The US has the world's largest total economy — that part is true.
+            But GDP per capita measures how that wealth is actually distributed
+            per person. And by that measure, the US doesn't even make the top 5.
+          </p>
+
+          <div class="stat-callout">
+            <div class="stat-number">$161K</div>
+            <div class="stat-label">Singapore's GDP per capita (PPP) — ranking #1 globally. The US sits at ~$85K.</div>
+          </div>
+
+          <div class="stat-callout">
+            <div class="stat-number">5.3M</div>
+            <div class="stat-label">Ireland's population — smaller than the state of Colorado. Yet its GDP per capita ($150K) nearly doubles the US ($92K).</div>
+          </div>
+
+          <p class="section-body" style="font-size:0.88rem; margin-top:16px;">
+            Singapore ($161K), Luxembourg ($155K), Ireland ($150K), Norway ($109K),
+            and Switzerland ($99K) all rank above the US ($92K).
+            The countries at the top of this list are small, highly efficient economies
+            most Americans couldn't find on a map.
+          </p>
+        </div>
+
+        <!-- Our World in Data column -->
+        <div class="col-lg-8">
+          <div class="tableau-wrap">
+            <p class="tableau-label">Interactive · GDP Per Capita by Country — Our World in Data</p>
+            <iframe
+              src="https://ourworldindata.org/grapher/gdp-per-capita-worldbank?tab=chart&stackMode=absolute&country=LUX~SGP~IRL~CHE~NOR~USA~URY"
+              loading="lazy"
+              style="width:100%; height:500px; border:none;"
+              allow="web-share; clipboard-write">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Transition quote -->
+  <div class="container">
+    <p class="transition-quote">
+      Rankings, wealth, safety — all surprising.
+      <span>What about the everyday facts we learned in school?</span>
+    </p>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       DATA SECTION 4 — EVERYDAY MYTHS
+       (myth cards grid)
+  ══════════════════════════════════════ -->
+  <section id="myths" class="data-section">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <div class="section-label justify-content-center">Myth #4</div>
+        <h2 class="section-title">Even everyday "facts" can be wrong.</h2>
+        <p class="section-body" style="max-width:580px; margin: 0 auto;">
+          It's not just world rankings. Some of the most confidently held
+          beliefs — things taught in school, repeated on TV, passed down
+          for generations — turn out to be completely false.
+        </p>
+      </div>
+
+      <!-- Myth cards row -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+          <div class="myth-card">
+            <div class="myth-card-number">01</div>
+            <p class="myth-card-verdict verdict-myth">✗ Myth</p>
+            <h3 class="myth-card-title">The Great Wall is visible from space.</h3>
+            <p class="myth-card-body">Astronauts have confirmed they cannot see it. The wall is only ~30 feet wide — roughly the width of a highway.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="myth-card">
+            <div class="myth-card-number">02</div>
+            <p class="myth-card-verdict verdict-myth">✗ Myth</p>
+            <h3 class="myth-card-title">Fortune cookies are Chinese.</h3>
+            <p class="myth-card-body">Invented by a Japanese-American in San Francisco in the early 1900s. They are virtually unknown in China.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="myth-card">
+            <div class="myth-card-number">03</div>
+            <p class="myth-card-verdict verdict-myth">✗ Myth</p>
+            <h3 class="myth-card-title">We only use 10% of our brains.</h3>
+            <p class="myth-card-body">Brain imaging shows we use virtually all of our brain — most regions are active almost all the time, even during sleep.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="myth-card">
+            <div class="myth-card-number">04</div>
+            <p class="myth-card-verdict verdict-myth">✗ Myth</p>
+            <h3 class="myth-card-title">Napoleon was extremely short.</h3>
+            <p class="myth-card-body">He was 5'7" — average for a French man of his time. The myth came from British propaganda and a unit conversion error.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube video -->
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <p class="text-center mb-3" style="font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--muted-light); font-weight:600;">See For Yourself</p>
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/HIj0cr7Snwg"
+              title="Common myths debunked — with data"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="text-center mt-3" style="font-size:0.82rem; color:var(--muted-light); font-style:italic;">
+            Common myths debunked — with data
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       CLOSING QUOTE
+  ══════════════════════════════════════ -->
+  <div class="container py-5 text-center">
+    <hr class="gold-divider"/>
+    <p style="font-family: var(--font-display); font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-style:italic; color: var(--muted); max-width:640px; margin:0 auto; line-height:1.65;">
+      "The more you question what you think you know,
+      the clearer the world becomes."
+    </p>
+    <hr class="gold-divider mt-4"/>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       CTA
+  ══════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">
+        Now test what<br/><em>you actually know.</em>
+      </h2>
+      <p class="cta-sub">55 questions. 5 categories. No two games the same.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="myth-buster.html" class="btn-gold">Test Your World IQ →</a>
+        <a href="index.html" class="btn-ghost">← Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-logo">BEYOND ASSUMPTIONS</p>
+      <nav class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="data.html">The Data</a>
+        <a href="myth-buster.html">Test Yourself</a>
+      </nav>
+      <p class="footer-credit">
+        Built by Silvia Machado · BYU Information Systems ·
+        Data: World Happiness Report · Global Peace Index · World Bank via Our World in Data
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
